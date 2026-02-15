@@ -1,4 +1,27 @@
 [
+  // Copy/Paste - Override vim mode for Ctrl+C and Ctrl+V
+  {
+    "context": "Editor && vim_mode == normal",
+    "bindings": {
+      "ctrl-c": "editor::Copy",
+      "ctrl-v": "editor::Paste",
+    },
+  },
+  {
+    "context": "Editor && vim_mode == visual",
+    "bindings": {
+      "ctrl-c": "editor::Copy",
+      "ctrl-v": "editor::Paste",
+    },
+  },
+  {
+    "context": "Editor && vim_mode == insert",
+    "bindings": {
+      "ctrl-c": "editor::Copy",
+      "ctrl-v": "editor::Paste",
+    },
+  },
+
   // Cursor movement - Home/End with Ctrl+Alt
   {
     "context": "Editor",
