@@ -1,11 +1,98 @@
-// Zed keymap
-//
-// For information on binding keys, see the Zed
-// documentation: https://zed.dev/docs/key-bindings
-//
-// To see the default key bindings run `zed: open default keymap`
-// from the command palette.
 [
+  // Cursor movement - Home/End with Ctrl+Alt
+  {
+    "context": "Editor",
+    "bindings": {
+      "ctrl-alt-left": "editor::MoveToBeginningOfLine",
+      "ctrl-alt-right": "editor::MoveToEndOfLine",
+    },
+  },
+
+  // Terminal keybindings
+  {
+    "context": "Terminal",
+    "bindings": {
+      "ctrl-shift-d": "pane::CloseActiveItem",
+    },
+  },
+
+  // Panel toggle
+  {
+    "context": "Workspace",
+    "bindings": {
+      "ctrl-shift-;": "workspace::ToggleBottomDock",
+      "ctrl-shift-k": "workspace::ToggleBottomDock",
+    },
+  },
+
+  // File tree / Project panel
+  {
+    "context": "Workspace",
+    "bindings": {
+      "ctrl-e": "workspace::ToggleLeftDock",
+    },
+  },
+
+  // File tree operations when project panel is focused
+  {
+    "context": "ProjectPanel",
+    "bindings": {
+      "n": "project_panel::NewFile",
+      "shift-n": "project_panel::NewDirectory",
+      "r": "project_panel::Rename",
+      "d": "project_panel::Delete",
+    },
+  },
+
+  // Zen mode
+  {
+    "context": "Workspace",
+    "bindings": {
+      "ctrl-alt-z": "workspace::ToggleCenteredLayout",
+    },
+  },
+
+  // Right sidebar / auxiliary bar (closest equivalent to VS Code's auxiliary bar)
+  {
+    "context": "Workspace",
+    "bindings": {
+      "ctrl-shift-i": "workspace::ToggleRightDock",
+    },
+  },
+
+  // Git/Source control
+  {
+    "context": "Workspace",
+    "bindings": {
+      "ctrl-shift-h": "workspace::ToggleRightDock", // Will show git panel if configured
+    },
+  },
+
+  // Focus maximized panel / distraction free
+  {
+    "context": "Workspace",
+    "bindings": {
+      "ctrl-shift-m": "workspace::ToggleCenteredLayout",
+    },
+  },
+
+  // Close other editors
+  {
+    "context": "Workspace",
+    "bindings": {
+      "ctrl-shift-1": "pane::CloseOtherItems",
+    },
+  },
+
+  // Search focus back to editor
+  {
+    "context": "ProjectSearchView",
+    "bindings": {
+      "ctrl-shift-f": "workspace::ActivatePreviousPane",
+    },
+  },
+
+  // Existing vim bindings (keeping your current setup)
   {
     "context": "Workspace",
     "bindings": {
@@ -22,13 +109,12 @@
   {
     "context": "vim_operator == a || vim_operator == i || vim_operator == cs",
     "bindings": {
-      // Traditional Vim behavior
-      "q": "vim::AnyQuotes",
-      "b": "vim::AnyBrackets",
+      "Q": "vim::AnyQuotes",
+      "B": "vim::AnyBrackets",
 
       // mini.ai plugin behavior
-      "Q": "vim::MiniQuotes",
-      "B": "vim::MiniBrackets",
+      "q": "vim::MiniQuotes",
+      "b": "vim::MiniBrackets",
     },
   },
 ]
